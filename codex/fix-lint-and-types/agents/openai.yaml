@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fix Lint and Types"
-  short_description: "Fix up to 50 lint and type diagnostics"
-  default_prompt: "Use $fix-lint-and-types to run the relevant checks and fix up to 50 diagnostics at their root cause."

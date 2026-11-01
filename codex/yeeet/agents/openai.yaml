@@ -1,4 +1,0 @@
-interface:
-  display_name: "Yeeet"
-  short_description: "Track, submit, babysit, merge, and release"
-  default_prompt: "Use $yeeet to track and commit this work, open a ready-for-review PR, babysit incoming feedback through merge, and obtain explicit approval for required production actions."

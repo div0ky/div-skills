@@ -1,4 +1,0 @@
-interface:
-  display_name: "Remove Feature Flag"
-  short_description: "Retire GA feature flags thoroughly"
-  default_prompt: "Use $remove-feature-flag to remove the specified GA feature flag from this codebase."

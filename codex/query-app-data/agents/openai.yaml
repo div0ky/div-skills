@@ -1,4 +1,0 @@
-interface:
-  display_name: "Query App Data"
-  short_description: "Read-only analysis through the repo data layer"
-  default_prompt: "Use $query-app-data to answer a business question from the application database with verified read-only queries."

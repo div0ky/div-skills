@@ -1,4 +1,0 @@
-interface:
-  display_name: "Abort Work"
-  short_description: "Close PRs and delete one branch after confirmation"
-  default_prompt: "Use $abort-work to inspect this branch and its PRs, show the exact destructive plan, and ask for confirmation before closing or deleting anything."

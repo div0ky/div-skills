@@ -1,4 +1,0 @@
-interface:
-  display_name: "Deep Research"
-  short_description: "Trace a system deeply and explain how it works"
-  default_prompt: "Use $deep-research to investigate this topic end to end and return an evidence-backed report."

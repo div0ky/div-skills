@@ -1,4 +1,0 @@
-interface:
-  display_name: "Yeet"
-  short_description: "Todo-track, commit, and open a PR ready for review"
-  default_prompt: "Use $yeet to track this work in Linear, commit it, and open a rollout-aware PR to origin/main marked ready for review."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Check Work"
-  short_description: "Code-review this task's work and recommend fix vs skip"
-  default_prompt: "Use $check-work to review this task's PR at medium effort and report what to fix and what to skip."

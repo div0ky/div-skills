@@ -1,4 +1,0 @@
-interface:
-  display_name: "Bug Hunt"
-  short_description: "Verify repository bugs with coverage maps"
-  default_prompt: "Use $bug-hunt to audit this repository for confirmed correctness bugs."

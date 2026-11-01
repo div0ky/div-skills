@@ -1,4 +1,0 @@
-interface:
-  display_name: "Abort Changes"
-  short_description: "Discard worktree changes after confirmation"
-  default_prompt: "Use $abort-changes to inventory uncommitted changes, show exactly what would be discarded, and ask for confirmation before resetting or cleaning."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Linear Create Issue"
-  short_description: "Create Linear issue and branch"
-  default_prompt: "Use $linear-create-issue to create the Linear issue for the completed work and switch to its branch."

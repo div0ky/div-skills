@@ -4,18 +4,15 @@
 
 My personal agent skills for [Claude Code](https://claude.com/claude-code) and [Codex](https://openai.com/codex).
 
-- `claude/` — skills from `~/.claude/skills`
-- `codex/` — skills from `~/.codex/skills`
-
-The two sets are mostly identical. Codex also has `code-review` and `workflow`, and `orchestrate` differs slightly (the Claude version sets `disable-model-invocation: true`).
+Each folder in `skills/` works in both tools. Claude-only settings live in the `SKILL.md` frontmatter; Codex-only metadata lives in `agents/openai.yaml`.
 
 ## Install
 
 Copy any skill folder into your own skills directory:
 
 ```sh
-cp -R claude/<skill> ~/.claude/skills/
-cp -R codex/<skill> ~/.codex/skills/
+cp -R skills/<skill> ~/.claude/skills/
+cp -R skills/<skill> ~/.codex/skills/
 ```
 
 Built-in skills shipped by the tools (`.system`, `synced`) are not included.
