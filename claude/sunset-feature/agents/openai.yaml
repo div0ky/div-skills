@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sunset Feature"
+  short_description: "Remove a feature and all exclusive residue"
+  default_prompt: "Use $sunset-feature to fully retire this feature and verify connected systems remain intact."

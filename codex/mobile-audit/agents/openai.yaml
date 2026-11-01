@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Audit"
+  short_description: "Make a page work on phones, tablets, and desktops, with screenshots"
+  default_prompt: "Use $mobile-audit to audit and rework [PAGE NAME, ROUTE, OR FILE PATH] to make it mobile-friendly."

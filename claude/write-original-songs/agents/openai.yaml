@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Original Songs"
+  short_description: "Draft original songs from story and vibe"
+  default_prompt: "Use $write-original-songs to write an original song from this background and vibe."

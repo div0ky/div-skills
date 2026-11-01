@@ -1,0 +1,4 @@
+interface:
+  display_name: "Question"
+  short_description: "Investigate questions without making changes"
+  default_prompt: "Use $question to investigate this question and report back concisely without making changes."

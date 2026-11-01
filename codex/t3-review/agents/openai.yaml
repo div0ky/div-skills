@@ -1,0 +1,4 @@
+interface:
+  display_name: "T3 Review"
+  short_description: "Dual reviews and feature red teams with fix-or-skip advice"
+  default_prompt: "Use $t3-review to review this change with Codex at xhigh effort and native Claude Code review at high effort, use separate subagents to red-team the affected features, then recommend what to fix, defer, or skip and why."

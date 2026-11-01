@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Cloud CLI"
+  short_description: "Use the installed, authenticated `cloud` CLI to inspect Laravel Cloud"
+  default_prompt: "Use $laravel-cloud-cli to check what's deployed on Laravel Cloud."

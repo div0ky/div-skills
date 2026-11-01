@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change Notice"
+  short_description: "Draft an Evergreen change notice for this session's changes"
+  default_prompt: "Use $change-notice to draft an Evergreen change notice for the changes made in this session."

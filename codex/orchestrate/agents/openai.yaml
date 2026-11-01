@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orchestrate"
+  short_description: "Coordinate an explicitly requested subagent swarm"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lazy"
+  short_description: "Minimal, correct code by default"
+  default_prompt: "Use $lazy to make the smallest correct change for this task."
