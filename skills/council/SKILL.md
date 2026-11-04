@@ -9,7 +9,13 @@ Bring in two or three delegates to help with the user's request, usually for rev
 or feedback. Use one strong model from each of the different providers, at
 high reasoning effort. If the user's instructions name council members, use
 those. Otherwise pick the latest flagship model from each provider, for
-example Claude Opus, GPT Sol and if available, Muse Wonder Full.
+example Claude Opus, GPT Sol and one from this list, if available:
+
+1. Muse Wonder Full
+2. Cursor Grok 4.7
+3. Claude Fable 5.1
+
+Start from the top of the list and choose the first available as your third delegate. If none are available proceed with only two delegates.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
