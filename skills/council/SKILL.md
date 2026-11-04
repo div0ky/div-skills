@@ -13,7 +13,6 @@ example Claude Opus, GPT Sol and one from this list, if available:
 
 1. Muse Wonder Full
 2. Cursor Grok 4.7
-3. Claude Fable 5.1
 
 Start from the top of the list and choose the first available as your third delegate. If none are available proceed with only two delegates.
 
