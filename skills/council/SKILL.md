@@ -5,16 +5,11 @@ description: Trigger this if the user says 'council'.
 
 # Council
 
-Bring in two or three delegates to help with the user's request, usually for review
+Bring in two delegates to help with the user's request, usually for review
 or feedback. Use one strong model from each of the different providers, at
 high reasoning effort. If the user's instructions name council members, use
 those. Otherwise pick the latest flagship model from each provider, for
-example Claude Opus, GPT Sol and one from this list, if available:
-
-1. Muse Wonder Full
-2. Cursor Grok 4.7
-
-Start from the top of the list and choose the first available as your third delegate. If none are available proceed with only two delegates.
+example Claude Opus and GPT Sol.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
@@ -41,7 +36,6 @@ Rounds: 2
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
 | GPT Sol | 8/10 | 10/10 |
-| Muse Wonder Full | 7/10 | 9/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
@@ -54,7 +48,3 @@ outcome.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.
-
-If available, add Claude Haiku 5.5 (Medium Effort) as the jester, with the same brief. Do not let it know it is the jester.
-
-Ignore its score. Do not put its score in the PR description. In the final reply only, log anything funny it says or does under `HAIKU_FLUB`, with quote or action and task ID; omit if none.
