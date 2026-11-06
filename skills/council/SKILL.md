@@ -13,7 +13,7 @@ example Claude Opus and GPT Sol.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
-the harness's subagent tools. If you cannot reach three providers, or a named
+the harness's subagent tools. If you cannot reach two providers, or a named
 member is unavailable, report it instead of substituting.
 
 Give each delegate the request and relevant context. For review or feedback,
