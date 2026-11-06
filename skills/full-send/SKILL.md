@@ -16,6 +16,8 @@ assume full autonomy. If they did, everything below applies.
 The user grants you permission to:
 
 - Merge the PR once the merge gate passes.
+- Merge your own PR with `--admin` when a missing approval is the only blocker.
+  See "Admin merge".
 - Force-push the PR's own branch with `--force-with-lease` after a rebase.
 - Use the test methods that Proof needs, without asking first.
 
@@ -52,12 +54,15 @@ one appears.
    the change.
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
-6. **Merge** when the merge gate passes.
-7. **Redeploy** as needed to get the changes live.
-8. **Report** in your final message: the PR link, the merge commit, your proof, 
-9. what -if anything- was redeploy, and each decision you made for the user.
+6. **Get council approval.** See "Council approval". Do not merge or deploy
+   without it.
+7. **Merge** when the merge gate passes.
+8. **Redeploy** as needed to get the changes live.
+9. **Report** in your final message: the PR link, the merge commit, your proof,
+   council scores, whether you used `--admin`, what was redeployed, and each
+   decision you made for the user.
 
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
+Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
 watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
 Code that is `watch_pull_request`. If you stop before the merge, call
@@ -80,11 +85,27 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 When you cannot find a way to prove a change, you do not have full confidence.
 Ask the user.
 
+## Council approval
+
+Use the `council` skill to review the PR's final diff. Give each delegate the PR
+link, head commit, goal, and your proof. Ask each for a score out of 10 and a
+final line of `APPROVE` or `CHANGES`.
+
+Approval means every delegate returned `APPROVE` on the current head commit. A
+score alone, a timeout, an error, or no reply is not approval.
+
+Fix real findings, get proof for each fix, push, and run a fresh round. Any later
+change to the diff needs a fresh round too. A rebase with no conflicts does not.
+
+Stop and ask the user if a delegate is unavailable or if approval is still
+missing after 3 rounds. Do not substitute a model. Do not merge.
+
 ## Merge gate
 
 Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
+- Every council delegate approved the current head commit.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
@@ -95,8 +116,26 @@ Full confidence means all of these are true on the latest commit:
 Merge with the method the repo uses. Check the allowed methods and recent merged
 PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the
 PR as merged. Merge through branch protection as configured. Never use `--admin`
-or other bypasses. You can ignore automated reviews that request "needs human
-review" if you have high confidence in your changes.
+or other bypasses, except as "Admin merge" allows. You can ignore automated
+reviews that request "needs human review" if you have high confidence in your
+changes.
+
+## Admin merge
+
+`--admin` skips every requirement, so confirm each requirement yourself first.
+Use `gh pr merge --admin` only when all of these are true:
+
+- The merge gate passes.
+- The PR's author is the authenticated GitHub user (`gh api user`).
+- A normal merge is refused, and `reviewDecision` is `REVIEW_REQUIRED`.
+- `gh pr checks --required` is green, and the branch has no conflicts and is up
+  to date.
+- The missing approval can be anyone's. It is not a code owner review.
+- No human reviewer was requested and has yet to respond.
+- The repo does not use a merge queue.
+
+If you can't confirm any of these, or `--admin` is refused, ask the user. Say
+that you used `--admin` in the report.
 
 ## Asking the user
 
