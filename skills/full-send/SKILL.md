@@ -87,25 +87,25 @@ Ask the user.
 
 ## Council approval
 
-Use the `council` skill to review the PR's final diff. Give each delegate the PR
-link, head commit, goal, and your proof. Ask each for a score out of 10 and a
-final line of `APPROVE` or `CHANGES`.
+Use the `council` skill to review the PR's final diff. Give each finder the PR
+link, head commit, goal, and your proof.
 
-Approval means every delegate returned `APPROVE` on the current head commit. A
-score alone, a timeout, an error, or no reply is not approval.
+Approval means the council's approval rule holds for the current head commit. A
+score alone is not approval.
 
-Fix real findings, get proof for each fix, push, and run a fresh round. Any later
-change to the diff needs a fresh round too. A rebase with no conflicts does not.
+Fix real findings, get proof for each fix, push, and run the council's recheck.
+Any later change to the diff needs a recheck too. A rebase with no conflicts
+does not.
 
-Stop and ask the user if a delegate is unavailable or if approval is still
-missing after 3 rounds. Do not substitute a model. Do not merge.
+Stop and ask the user if a finder is unavailable or if approval is still missing
+after 3 rounds. Do not substitute a model. Do not merge.
 
 ## Merge gate
 
 Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
-- Every council delegate approved the current head commit.
+- The council's approval rule holds for the current head commit.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
