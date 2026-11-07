@@ -63,11 +63,12 @@ For skills or config, read function as section or rule, and caller as anything
 that depends on it.
 ```
 
-Approval means each finder's latest result is APPROVE, or a second opinion or
-the user dismissed each finding behind its CHANGES. A timeout, an error, or no
-reply is not approval: restart that finder, with any access it lacked, without
-counting a new round. If it fails again, report it as unavailable. Only a finder
-that covers the diff can clear a coverage gap.
+Approval means each finder's latest result is APPROVE, and each earlier finding
+behind a CHANGES was fixed and rechecked, or dismissed by a second opinion or
+the user. A timeout, an error, or no reply is not approval: restart that finder,
+with any access it lacked, without counting a new round. If it fails again,
+report it as unavailable. Only a finder that covers the diff can clear a
+coverage gap.
 
 Count each full review pass as one round. A recheck after fixes starts a new
 round.
@@ -113,7 +114,8 @@ Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
-Continue a code review until the outcome is approved.
+Continue a code review until the outcome is approved or a finder is reported
+unavailable.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.
