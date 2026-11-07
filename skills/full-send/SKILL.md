@@ -91,7 +91,7 @@ Use the `council` skill to review the PR's final diff. Give each finder the PR
 link, head commit, goal, and your proof.
 
 Approval means the council's approval rule holds for the current head commit. A
-score alone, a timeout, an error, or no reply is not approval.
+score alone is not approval.
 
 Fix real findings, get proof for each fix, push, and run the council's recheck.
 Any later change to the diff needs a recheck too. A rebase with no conflicts

@@ -21,7 +21,9 @@ keep their work read-only. Collect their responses and summarize the useful
 findings, disagreements, and recommended next steps.
 
 For a review that is not a code review, ask each delegate for one overall
-score out of 10.
+score out of 10, and report those scores with the results. If you agree with
+their recommendations, make the changes and request a fresh review after.
+Continue until all delegates are satisfied.
 
 ## Code review
 
@@ -56,10 +58,14 @@ apply. A score below 10 needs a finding.
 For each finding, give the file, line, and concrete failure or cost.
 End with a final line of APPROVE or CHANGES. Use CHANGES only for a reachable
 bug, a quoted rule violation, or a diff you could not fully cover.
+For skills or config, read function as section or rule, and caller as anything
+that depends on it.
 ```
 
-Approval means each finder returned APPROVE, or a second opinion dismissed each
-finding behind its CHANGES. A timeout, an error, or no reply is not approval.
+Approval means each finder returned APPROVE, or a second opinion or the user
+dismissed each finding behind its CHANGES. A timeout, an error, or no reply is
+not approval: restart that finder, with any access it lacked, without counting a
+new round. Only a finder that covers the diff can clear a coverage gap.
 
 Count each full review pass as one round. A recheck after fixes starts a new
 round.
@@ -67,17 +73,18 @@ round.
 Check each finding against the code. If you agree with it, make the change.
 Decline a finding that does not block in one line, with the reason.
 
-After a fix, start fresh finders on the current diff. The finder whose finding
-you fixed rechecks that finding and the fix. On both models, Line-by-line,
-Removed behavior, Cross-file, and Conventions review only the fix's diff, unless
-it only changes comments or formatting. Other approvals stand.
+After fixing a round's findings or otherwise changing the diff, start fresh
+finders. On both models, Line-by-line, Removed behavior, Cross-file, and
+Conventions review only the change, unless it only touches comments or
+formatting. The category and model of each blocking finding you fixed also
+rechecks that finding and the fix. Other approvals stand.
 
 If you dispute a finding that blocks, start a fresh delegate from the other
 provider for that category. Give it the finding and the code, not your
 objection. It returns CONFIRMED or REFUTED, quoting the line that proves it. If
 REFUTED, dismiss the finding and record why. Otherwise fix it, or ask the user
-if you still disagree. Ask the same way if both providers raised the finding
-and you dispute it.
+if you still disagree. If both providers raised it, skip the second opinion: fix
+it, or ask the user.
 
 ## Results
 
@@ -88,25 +95,23 @@ Put this section before the model and harness line at the end:
 ## Council review
 
 Rounds: 2
-Status: approved on `<head commit>`
+Status: <approved on `head commit`, or what blocks approval>
 
 | Category | Claude Opus | GPT Sol |
 | --- | --- | --- |
 | Line-by-line | 9/10 | 10/10 |
 | Efficiency | n/a | n/a |
 
-Dismissed: <each dismissed finding and why, or none>
+Dismissed or declined: <each finding and why, or none>
 ```
 
 Use one row per category, with each finder's latest score.
 If a finder gives no score, write `no score`.
 Do not invent one.
 If the PR is open, edit the description. Do not post a comment for this.
-If there is no PR, put the same results in the final reply only. For a review
-that is not a code review, list each delegate's overall score instead.
+If there is no PR, put the same results in the final reply only.
 
-Continue this process until the outcome is approved, or the delegates are
-satisfied if this is not a code review.
+Continue this process until the outcome is approved.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.
