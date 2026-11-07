@@ -63,12 +63,11 @@ For skills or config, read function as section or rule, and caller as anything
 that depends on it.
 ```
 
-Approval means each finder's latest result is APPROVE, and each earlier finding
-behind a CHANGES was fixed and rechecked, or dismissed by a second opinion or
-the user. A timeout, an error, or no reply is not approval: restart that finder,
-with any access it lacked, without counting a new round. If it fails again,
-report it as unavailable. Only a finder that covers the diff can clear a
-coverage gap.
+Approval means every finder replied, and each finding behind a CHANGES was fixed
+and rechecked, or dismissed by a second opinion or the user. A timeout, an
+error, or no reply is not approval: restart that finder, with any access it
+lacked, without counting a new round. If it fails again, report it as
+unavailable. Only a finder that covers the diff can clear a coverage gap.
 
 Count each full review pass as one round. A recheck after fixes starts a new
 round.
