@@ -14,7 +14,13 @@ and account for uncommitted work. Treat the handoff as context, not proof.
 
 Use a single round of `council` to get approval for the PR, and make no edits
 during it. Decline findings that do not block. If a finding still blocks approval
-after that round and any second opinions, stop the council and begin using
-`takeover` on the original PR (not a replacement).
+after that round, stop the council and begin using `takeover` on the original
+PR (not a replacement).
 
-When you're ready, run a full `council` review of the current diff, not a recheck.
+When you're ready, run a fresh `council` review of the whole current diff.
+
+Once the council approves the PR's current head, submit the approval with
+`gh pr review <number> --approve`. Confirm GitHub shows your approval on that
+head, then check `reviewDecision`. If GitHub refuses, or `reviewDecision` is
+still `REVIEW_REQUIRED` or `CHANGES_REQUESTED`, report why. If the council has
+not approved, do not submit one.
