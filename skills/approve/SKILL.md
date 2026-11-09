@@ -14,20 +14,23 @@ and account for uncommitted work. Treat the handoff as context, not proof.
 
 Use a single round of `council` to get approval for the PR, and make no edits
 during it. Decline findings that do not block. If a finding still blocks approval
-after that round, stop the council and begin using `takeover` on the original
-PR (not a replacement).
+after that round and any second opinions, stop the council and begin using
+`takeover` on the original PR (not a replacement).
 
 Ask each delegate for a final line of `APPROVE` or `CHANGES`, using `CHANGES`
 only for a finding that blocks. The council approves only when every delegate
 returned `APPROVE` on the current head. A score alone, a timeout, an error, or
-no reply is not approval. If the user said to be meticulous, the `be-meticulous`
-approval rule replaces this one.
+no reply is not approval. If the user said to be meticulous, use `be-meticulous`
+for the review. Its approval rule replaces this one.
 
-When you're ready, run a fresh `council` review of the whole current diff.
+After a takeover, run a fresh `council` review of the whole current diff.
 
-Once the council approves the PR's current head, re-read `headRefOid`. If the
-head moved since the review, do not submit, and report it. Otherwise submit the
-approval with `gh pr review <number> --approve`. Confirm GitHub shows your
-approval on that head, then check `reviewDecision`. If GitHub refuses, or `reviewDecision` is
-still `REVIEW_REQUIRED` or `CHANGES_REQUESTED`, report why. If the council has
-not approved, do not submit one.
+Once the council approves the PR's current head, submit the approval for that
+exact commit:
+
+`gh api repos/{owner}/{repo}/pulls/<number>/reviews -f event=APPROVE -f commit_id=<reviewed head>`
+
+Confirm GitHub shows your approval on that commit and that it is still the PR's
+head, then check `reviewDecision`. If GitHub refuses, the head moved, or
+`reviewDecision` is still `REVIEW_REQUIRED` or `CHANGES_REQUESTED`, report why.
+If the council has not approved, do not submit one.
