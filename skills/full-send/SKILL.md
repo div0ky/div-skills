@@ -102,7 +102,7 @@ missing after 3 rounds. Do not substitute a model. Do not merge.
 
 If the user said to be meticulous, use `be-meticulous` for this step. Its
 approval rule and recheck replace the approval and fresh-round rules in this
-section and the merge gate.
+section and the merge gate. A rebase with no conflicts still needs no recheck.
 
 ## Merge gate
 
