@@ -1,4 +1,4 @@
 interface:
   display_name: "UI Craft"
-  short_description: "Build or review UI for consistency, states, and accessibility, then verify it"
+  short_description: "Build or review UI for consistency, states, and accessibility"
   default_prompt: "Use $ui-craft to build or review [SCREEN, COMPONENT, OR DIFF]."
