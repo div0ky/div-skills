@@ -15,21 +15,21 @@ Turn this session's changes into one draft change notice in Evergreen.
 
 ## 2. Write for the selected reader
 
-**End-user notices:** invoke `eli5` and show its full output. Write only the effect: what users can do, what they see, or which problem no longer happens. Do not explain the cause, implementation, or engineering work, even in simpler words. Omit terms such as update loops, watchers, queries, caching, CDNs, database changes, and values being passed between components. Include a technical term only when it is itself a concept users operate in the product. Keep limits or required actions that matter to users; omit unchanged behavior and internal verification details.
+**End-user notices:** invoke `eli5` and show its full output for review; the notice copy comes only from its End-user version. Write only the effect: what users can do, what they see, or which problem no longer happens. Do not explain the cause, implementation, or engineering work, even in simpler words. Omit terms such as update loops, watchers, queries, caching, CDNs, database changes, and values being passed between components. Include a technical term only when it is itself a concept users operate in the product. Keep limits or required actions that matter to users; omit unchanged behavior and internal verification details.
 
 Examples:
 - End-user: "Fixed a problem that could freeze your browser tab when changing dates on Production overview."
 - Technical: "Removed the self-writing date-range watcher; the computed setter continues to persist picker changes."
 - End-user speed claims need evidence of speed: describe "Pages load faster" only when supported. Adding a CDN alone does not establish "No buffering anywhere in the world."
 
-**Technical notices:** write directly for Developer and Helpdesk rather than invoking the end-user `eli5` format. Explain the underlying change and any relevant maintenance, troubleshooting, or operational implications. Do not invent a user-visible benefit to make an internal change sound like a product feature.
+**Technical notices:** write for Developer and Helpdesk, using the `eli5` **Technical version** as a starting point, never its end-user copy. Explain the underlying change and any relevant maintenance, troubleshooting, or operational implications. Do not invent a user-visible benefit to make an internal change sound like a product feature.
 
 Both modes must be standalone and evidence-bounded. Do not claim production availability from a merge or local test. Keep internal delivery metadata out of end-user copy. Do not mix technical and end-user explanations in one notice; create separate notices only when both are requested or needed.
 
 Map the copy to the notice:
 
 - `title`: `Domain: topic` (≤120 chars, no trailing period); use the eli5 heading as-is for end-user notices.
-- `body_markdown`: for end-user notices, use the **Blended version** bullets without its heading. Append the ELI5 changelog sentence only if it adds information rather than repeating a bullet. For technical notices, use concise technical bullets. ≤10,000 chars; only `http(s)` links.
+- `body_markdown`: for end-user notices, use the **End-user version** bullets without its heading. Append the ELI5 changelog sentence only if it adds information rather than repeating a bullet. For technical notices, use concise technical bullets. ≤10,000 chars; only `http(s)` links.
 - `change_type`: one of `ADDED`, `CHANGED`, `FIXED`, `DEPRECATED`, `REMOVED` — pick from the before/after delta.
 
 ## 3. Pick the audience, then draft

@@ -1,4 +1,4 @@
 interface:
   display_name: "ELI5"
-  short_description: "Explain verified product changes clearly"
+  short_description: "Summarize changes for developers and end users"
   default_prompt: "Use $eli5 to explain this product change using only verified details and its before-and-after difference."
