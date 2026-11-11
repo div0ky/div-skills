@@ -8,9 +8,9 @@ description: "Give two explain-like-I-am-five summaries of a change: a technical
 Write two separate versions of the same change, each for a different reader:
 
 - **Technical version** — for developers. A tight, high-level summary of what changed and how: the components, behavior, and approach involved, without walking through the code line by line.
-- **End-user version** — for people who use the product. Completely user-friendly: what they can do, see differently, or no longer have to deal with. No technical terms at all.
+- **End-user version** — for people who use the product. Completely user-friendly: what they can do, see differently, or no longer have to deal with. No implementation jargon; use a product term only when users need it, explained simply.
 
-The two versions must not bleed into each other. The technical version may name systems and mechanisms; the end-user version never does.
+The two versions must not bleed into each other. The technical version may name systems and mechanisms; the end-user version never names implementation mechanisms.
 
 View the change in a vacuum: write for a reader who has not seen this conversation, earlier drafts, related changes, or the development history. Use that context to verify facts, but include only what is needed to understand this change on its own.
 
