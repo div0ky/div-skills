@@ -15,7 +15,7 @@ Turn this session's changes into one draft change notice in Evergreen.
 
 ## 2. Write for the selected reader
 
-**End-user notices:** invoke `eli5` and show its full output for review; the notice copy comes only from its End-user version. Write only the effect: what users can do, what they see, or which problem no longer happens. Do not explain the cause, implementation, or engineering work, even in simpler words. Omit terms such as update loops, watchers, queries, caching, CDNs, database changes, and values being passed between components. Include a technical term only when it is itself a concept users operate in the product. Keep limits or required actions that matter to users; omit unchanged behavior and internal verification details.
+**End-user notices:** invoke `eli5` and show its full output to the user in your reply before writing any notice copy. Do not draft the notice, show a final title, or call `create_draft_change_notice` until that output has been shown. The notice copy comes only from its End-user version. Write only the effect: what users can do, what they see, or which problem no longer happens. Do not explain the cause, implementation, or engineering work, even in simpler words. Omit terms such as update loops, watchers, queries, caching, CDNs, database changes, and values being passed between components. Include a technical term only when it is itself a concept users operate in the product. Keep limits or required actions that matter to users; omit unchanged behavior and internal verification details.
 
 Examples:
 - End-user: "Fixed a problem that could freeze your browser tab when changing dates on Production overview."
