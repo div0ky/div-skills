@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planet"
+  short_description: "Pitch a visual plan for approval before building"
+  default_prompt: "Use $planet to plan this and pitch it to me before building anything."
