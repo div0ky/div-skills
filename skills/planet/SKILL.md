@@ -32,31 +32,8 @@ section that would be empty:
 7. **🚦 Decisions needed:** numbered questions the user must answer, each with
    your recommended answer, so "yes to all" is a valid reply.
 
-## Show it inline
-
-The plan appears in the conversation itself. Never put it in a file, doc,
-artifact, or page and reply with a link. If the host can render visuals
-inline, such as an inline HTML preview, use that for the plan. Otherwise
-write it as rich Markdown in your reply.
-
 ## Make it pretty
 
-Plain walls of text are a failure. Every visual must carry information; never
-add a chart that says nothing.
-
-- Headings with one emoji each so the plan scans in seconds.
-- Tables for comparisons and before/after.
-- Text charts inside code fences so they render everywhere:
-
-  ```text
-  Phase 1  Schema     ████░░░░░░  S   risk ▁
-  Phase 2  API        ███████░░░  M   risk ▃
-  Phase 3  UI         ██████████  L   risk ▆
-  ```
-
-- A small box-and-arrow diagram in a code fence when the flow or
-  architecture changes.
-- Bold the one sentence per section a skimmer must not miss.
-
-Keep it tight: if a section takes more than a screen, cut it. End with one
-line asking the user to approve, edit, or pick an option.
+Present the plan with the `make-it-pretty` skill: inline in the conversation,
+never as a link to a file or page. End with one line asking the user to
+approve, edit, or pick an option.
