@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make It Pretty"
+  short_description: "Format a reply so it scans at a glance"
+  default_prompt: "Use $make-it-pretty to present this so I can scan it in seconds."
