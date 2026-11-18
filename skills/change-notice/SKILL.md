@@ -7,6 +7,18 @@ description: "Draft an Evergreen change notice for the current session: effects-
 
 Turn this session's changes into one draft change notice in Evergreen.
 
+## 0. Tag the thread
+
+Only if the T3 tag tools (`t3_tag_list`, `t3_tag_organize`) are available
+(load them with ToolSearch if deferred); otherwise skip this step silently.
+
+Tag this thread `Change Notice` and nothing else. Call `t3_tag_list`; if no
+tag is named `Change Notice`, create it with `t3_tag_organize`
+(`action: "create"`). Tag this thread with it (`action: "tag_threads"`, no
+`threadIds`), then untag this thread from every other tag it carries
+(`action: "untag_threads"`, no `threadIds`). Never delete tags or change
+other threads.
+
 ## 1. Gather the change
 
 - Use what this session actually changed: the conversation, plus `git diff` / `git log` for the session's commits or working tree. Trace to user-visible behavior where there is any.
@@ -55,6 +67,8 @@ Show the final title, type, audience (permission or group names, not just ids), 
 ## 4. Report
 
 Return the draft's id and title from the tool result, and note it is a draft. Do **not** call `publish_change_notice` unless the user explicitly asks to publish this draft.
+
+When the user asks to publish it, call `publish_change_notice`. Once it succeeds, run the `dismissed` skill without waiting to be asked. If publishing fails, report the error and do not run `dismissed`.
 
 ## If the MCP is unavailable
 
