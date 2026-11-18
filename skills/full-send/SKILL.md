@@ -20,6 +20,7 @@ The user grants you permission to:
   See "Admin merge".
 - Force-push the PR's own branch with `--force-with-lease` after a rebase.
 - Use the test methods that Proof needs, without asking first.
+- Redeploy any necessary services that don't auto-deploy on a merge to main
 
 ## Testing permission
 
