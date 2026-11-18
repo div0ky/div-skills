@@ -66,9 +66,9 @@ Show the final title, type, audience (permission or group names, not just ids), 
 
 ## 4. Report
 
-Return the draft's id and title from the tool result, and note it is a draft. Do **not** call `publish_change_notice` unless the user explicitly asks to publish this draft.
+Always show the user the notice's full details in your reply: id, title, change type, audience (permission or group names), and the full body. Say whether it is a draft or published. Do this again after any update or publish. Do **not** call `publish_change_notice` unless the user explicitly asks to publish this draft.
 
-When the user asks to publish it, call `publish_change_notice`. Once it succeeds, run the `dismissed` skill without waiting to be asked. If publishing fails, report the error and do not run `dismissed`.
+When the user asks to publish it, call `publish_change_notice`. Once it succeeds, show the published notice's full details, then run the `dismissed` skill without waiting to be asked; its one-line rule does not drop these details. If publishing fails, report the error and do not run `dismissed`.
 
 ## If the MCP is unavailable
 
