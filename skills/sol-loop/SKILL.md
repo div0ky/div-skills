@@ -9,7 +9,7 @@ This is a workflow for making your code changes more correct before (or
 sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Sol to review
 your code in a loop.
 
-Make the most minimal possible changes to appease the Sol reviewers. Be careful
+Make the most minimal possible changes to fix real findings from Sol. Be careful
 of scope creep and don't be scared to push back.
 
 ## Budget
@@ -46,7 +46,8 @@ missing or pre-failing checks in the brief.
 ## 2. Start Sol
 
 In T3, call `orchestrator_capabilities`. Pick the latest Sol unless the user
-named a version. Do not hardcode an ID. Record provider, model, and effort
+named a version, with `reasoningEffort: "medium"` (unless the user asked for
+another effort). Do not hardcode an ID. Record provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use
@@ -102,16 +103,19 @@ Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
-Agreed: APPROVE on the current behavior diff, no blocker or should open,
-no concern of your own. Stuck: an item stays disputed after two replies,
-or budget ends. Show both sides in 2-3 lines each. The user decides.
-Budget end is not approval.
+Agreed: APPROVE on the current behavior diff (or a round whose only remaining
+items are nits or out-of-scope suggestions you verified and declined with
+evidence, even if Sol labeled them `should` or returned `CHANGES`), no real
+blocker or should open, no concern of your own. Stuck: a real blocker or should
+stays disputed after two replies, or budget ends with one open. Show both sides
+in 2-3 lines each. The user decides. Budget end is not approval.
 
 Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR, add above the model
 blurb:
 
-`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
+`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved` (or
+`approved — remaining nits declined` if stopped on declined nits).
 
 Add `on <effort>` only if verified.
 

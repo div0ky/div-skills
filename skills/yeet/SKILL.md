@@ -1,6 +1,6 @@
 ---
 name: yeet
-description: "Track work in Linear, prepare its branch, group commits, and open a rollout-aware GitHub pull request against origin/main marked ready for review, then stop. Use when the user invokes $yeet or asks to commit and push, open a PR, or submit work for review. For shepherding the PR all the way through merge, use yeeet instead."
+description: "Trigger this if the user says 'yeet`"
 ---
 
 # Yeet

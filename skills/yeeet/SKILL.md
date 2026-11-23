@@ -1,6 +1,6 @@
 ---
 name: yeeet
-description: "Ship work end to end: everything yeet does (Linear issue, branch, grouped commits, ready-for-review PR against origin/main), then babysit review feedback, approvals, and checks through a squash merge, plus any required production follow-through (Prisma migration, Convex redeploy, Railway verification, repo-approved release scripts). Use only when the user invokes $yeeet or explicitly asks to ship work through merge. For just committing and opening a PR, use yeet."
+description: "Trigger this if the user says 'yeeet`"
 ---
 
 # Yeeet

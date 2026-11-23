@@ -1,4 +1,0 @@
-interface:
-  display_name: "Group Commits"
-  short_description: "Group current changes into clean commits"
-  default_prompt: "Use $group-commits to commit the current worktree changes in logical groups."

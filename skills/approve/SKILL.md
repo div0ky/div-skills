@@ -18,10 +18,12 @@ after that round and any second opinions, stop the council and begin using
 `takeover` on the original PR (not a replacement).
 
 Ask each delegate for a final line of `APPROVE` or `CHANGES`, using `CHANGES`
-only for a finding that blocks. The council approves only when every delegate
-returned `APPROVE` on the current head. A score alone, a timeout, an error, or
-no reply is not approval. If the user said to be meticulous, use `be-meticulous`
-for the review. Its approval rule replaces this one.
+only for a finding that blocks. The council approves when every delegate
+returned `APPROVE` on the current head, or when `council`'s solo-nit override
+applies (2 of 3 returned `APPROVE` and the third's only open items are verified,
+declined nits or out-of-scope suggestions). A score alone, a timeout, an error,
+or no reply is not approval. If the user said to be meticulous, use
+`be-meticulous` for the review. Its approval rule replaces this one.
 
 After a takeover, run a fresh `council` review of the whole current diff.
 

@@ -55,13 +55,14 @@ one appears.
    the change.
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
-6. **Get council approval.** See "Council approval". Do not merge or deploy
-   without it.
+6. **Get council approval (opt-in).** Only if the user asked for `council`
+   (e.g. `full-send with council`) or said `be meticulous`. See "Council
+   approval". When requested, do not merge or deploy without it.
 7. **Merge** when the merge gate passes.
 8. **Redeploy** as needed to get the changes live.
 9. **Report** in your final message: the PR link, the merge commit, your proof,
-   council scores, whether you used `--admin`, what was redeployed, and each
-   decision you made for the user.
+   council scores (if council ran), whether you used `--admin`, what was
+   redeployed, and each decision you made for the user.
 
 Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
@@ -88,11 +89,16 @@ Ask the user.
 
 ## Council approval
 
+Run this step only when the user asks for `council` (e.g. `full-send with
+council`) or says `be meticulous`.
+
 Use the `council` skill to review the PR's final diff. Give each delegate the PR
 link, head commit, goal, and your proof. Ask each for a score out of 10 and a
 final line of `APPROVE` or `CHANGES`.
 
-Approval means every delegate returned `APPROVE` on the current head commit. A
+Approval means every delegate returned `APPROVE` on the current head commit, or
+`council`'s solo-nit override applies (2 of 3 returned `APPROVE` and the third's
+only open items are verified, declined nits or out-of-scope suggestions). A
 score alone, a timeout, an error, or no reply is not approval.
 
 Fix real findings, get proof for each fix, push, and run a fresh round. Any later
@@ -110,7 +116,8 @@ section and the merge gate. A rebase with no conflicts still needs no recheck.
 Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
-- Every council delegate approved the current head commit.
+- If council was requested, council approved the current head commit (all
+  delegates `APPROVE`, or `council`'s solo-nit override).
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.

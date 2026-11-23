@@ -1,4 +1,0 @@
-interface:
-  display_name: "Babysit"
-  short_description: "Get a PR merged"
-  default_prompt: "Use $babysit to get this PR squash merged: clear feedback, checks, conflicts, and stack issues, and merge once required approvals and checks pass."
