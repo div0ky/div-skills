@@ -45,9 +45,10 @@ missing or pre-failing checks in the brief.
 
 ## 2. Start Sol
 
-In T3, call `orchestrator_capabilities`. Pick the latest Sol unless the user
-named a version, with `reasoningEffort: "medium"` (unless the user asked for
-another effort). Do not hardcode an ID. Record provider, model, and effort
+In T3, call `orchestrator_capabilities`. Pin to GPT-6.1 Sol (`gpt-6.1-sol`)
+unless the user named another version (do not use GPT-6.2 Sol), with
+`reasoningEffort: "medium"` (unless the user asked for another effort). Record
+provider, model, and effort
 only if exposed. Use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use

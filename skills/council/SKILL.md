@@ -13,7 +13,7 @@ and explore new ideas, skip fixes to code being replaced.
 Bring in four delegates for each council round.
 
 - Claude Opus, latest version (`high`)
-- Codex GPT Sol, latest version (`high`)
+- Codex GPT-6.1 Sol (`high`)
 - Gemini 4 Neon (`high`)
 - Muse Wonder Full (`high`)
 
