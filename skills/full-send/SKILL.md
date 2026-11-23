@@ -45,6 +45,11 @@ one appears.
 
 ## Steps
 
+Follow steps 1–9 in order. Read each referenced skill (`sol-loop`, `file-pr`,
+`babysit-pr`, and `council` or `be-meticulous` if requested) before running its
+step. Do not skip required steps, and do not edit reviewed files while a
+`sol-loop` or `council` round is running.
+
 1. **Finish the change.** Complete the goal from the user's request with the
    smallest change that works. Fix the case that happened, not every case
    that could. If you are on the default branch, create a branch first.
@@ -60,14 +65,12 @@ one appears.
    approval". When requested, do not merge or deploy without it.
 7. **Merge** when the merge gate passes.
 8. **Redeploy** as needed to get the changes live.
-9. **Report** in your final message: the PR link, the merge commit, your proof,
-   council scores (if council ran), whether you used `--admin`, what was
-   redeployed, and each decision you made for the user.
+9. **Report** using the exact format in "Final report".
 
-Stay active from step 1 to step 8. If you end your turn while checks or bots are
-pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
-Code that is `watch_pull_request`. If you stop before the merge, call
+Stay active from step 1 through step 9. If you end your turn while checks or
+bots are pending, the work stops, because nobody will prompt you again. Wait
+with the watcher from `babysit-pr`, so something wakes you when the PR changes.
+In T3 Code that is `watch_pull_request`. If you stop before the merge, call
 `unwatch_pull_request` first.
 
 ## Proof
@@ -172,4 +175,35 @@ in the report.
 
 If no question tool is available, or the tool returns no answer, take the safe
 path: leave the PR open and unmerged, and start your final message with the
-question.
+question, followed by the final report below.
+
+## Final report
+
+Use this exact structure for your final message. Do not replace it with
+unstructured prose, rename headings, or omit fields. When a field does not
+apply, write `none`, `not requested`, or `none needed (<reason>)` explicitly.
+
+```markdown
+## Full Send Report
+
+- **Status:** <Merged and live | Merged (no redeploy needed) | Blocked>
+- **PR:** [<title>](<url>)
+- **Merge commit:** `<sha>` (<merge method>) — or `unmerged` if blocked
+- **Admin merge:** <no | yes — reason>
+- **Redeploy:** <services redeployed and verified live | none needed (<reason>)>
+- **Change:** <1–2 sentence summary of what changed>
+
+### Proof
+- <exact check, reproduction, test suite, or browser/UI observation and result>
+
+### Reviews
+- **sol-loop:** <rounds, model/effort, verdict, key findings fixed/declined>
+- **Council:** <scores table or per-delegate scores/verdicts | not requested>
+- **Review bots & CI:** <required checks result; bot status and findings fixed/dismissed>
+
+### Decisions made
+- <each default or judgment call made for the user, or `none`>
+
+### Remaining risks
+- <known caveats, pre-existing failures, or follow-ups, or `none`>
+```

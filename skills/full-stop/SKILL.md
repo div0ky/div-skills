@@ -8,13 +8,14 @@ description: Trigger this if the user says 'full stop'.
 Do the same work as `full-send`, but stop with the PR ready for the user to merge.
 Never merge it.
 
-Read [full-send](../full-send/SKILL.md) and follow its workflow, proof rules,
-review, and babysitting steps. An explicit "full stop" request authorizes that
-work without a separate "full send" request. That includes full-send's
+Read [full-send](../full-send/SKILL.md) and follow steps 1–6 in order (its
+workflow, proof rules, `sol-loop`, `file-pr`, `babysit-pr`, and opt-in
+`council` / `be-meticulous` steps). An explicit "full stop" request authorizes
+that work without a separate "full send" request. That includes full-send's
 testing permission. A "full stop" request is the permission for the test
 methods Proof needs, even when a project file says to ask first, for
-example before computer use. Use those methods directly. Its merge
-permission does not apply. The overrides below take precedence.
+example before computer use. Use those methods directly. Its merge and
+redeploy permissions do not apply. The overrides below take precedence.
 
 ## No merging
 
@@ -28,9 +29,10 @@ cannot prevent automatic merging, report the blocker before proceeding.
 
 ## Stop at the gate
 
-Use full-send's merge gate as the readiness check. Replace its merge and
-final report steps with a handoff. Proof and review must cover the final diff;
-recheck behavior changes and meaningful conflict fixes before handoff.
+Use full-send's merge gate as the readiness check. Replace its merge, redeploy,
+and final report steps with the handoff and Final report below. Proof and
+review must cover the final diff; recheck behavior changes and meaningful
+conflict fixes before handoff.
 
 Fetch the target branch and check the live PR's head, base, checks, reviews,
 and mergeability. Confirm it is open, not a draft, and not set to merge
@@ -43,5 +45,38 @@ without the user. If someone else merged it, report that instead.
   needed. Follow full-send's rules for asking the user.
 
 In T3 Code, call `unwatch_pull_request` before the handoff or a question.
-Report the PR link, final head, verdict, proof, reviewer outcome, and remaining
-risks. State whether the PR is still open and unmerged.
+
+## Final report
+
+Use this exact structure for your final message. Do not replace it with
+unstructured prose, rename headings, or omit fields. When a field does not
+apply, write `none` or `not requested` explicitly. If stopping with a question
+because no question tool is available, put the question first, followed by
+this report.
+
+```markdown
+## Full Stop Report
+
+- **Verdict:** <Ready to merge | Waiting for required approval | Blocked | Merged externally>
+- **PR:** [<title>](<url>)
+- **PR state:** <open, unmerged, auto-merge off | note any auto-merge/queue change or external merge>
+- **Final head:** `<sha>` (<up to date with `<base>`, mergeable | behind/conflicted state>)
+- **Change:** <1–2 sentence summary of what changed>
+
+### Proof
+- <exact check, reproduction, test suite, or browser/UI observation and result>
+
+### Reviews
+- **sol-loop:** <rounds, model/effort, verdict, key findings fixed/declined>
+- **Council:** <scores table or per-delegate scores/verdicts | not requested>
+- **Review bots & CI:** <required checks result; bot status and findings fixed/dismissed>
+
+### Decisions made
+- <each default or judgment call made for the user, or `none`>
+
+### Remaining risks
+- <known caveats, pre-existing failures, or follow-ups, or `none`>
+
+### Next step
+- <what the user needs to do, e.g. merge the PR or unblock an item>
+```
