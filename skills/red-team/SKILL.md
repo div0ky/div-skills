@@ -1,6 +1,6 @@
 ---
 name: red-team
-description: Orchestrate a read-only red-team subagent to adversarially review code changes, then verify and fix confirmed findings. Use when the user asks to "red team", "try to red team it", or "red team it".
+description: Use when the user asks to "red team", "try to red team it", or "red team it".
 ---
 
 # Red Team
