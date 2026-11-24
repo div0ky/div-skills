@@ -1,4 +1,4 @@
 interface:
   display_name: "Red Team"
-  short_description: "Adversarially review code changes and fix verified findings"
-  default_prompt: "Use $red-team to adversarially review these changes, prove any failure scenarios, and fix confirmed findings."
+  short_description: "Run a read-only red-team subagent and fix verified findings"
+  default_prompt: "Use $red-team to launch a read-only red-team subagent on these changes, verify its findings, and fix what breaks."
