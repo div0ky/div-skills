@@ -1,0 +1,4 @@
+interface:
+  display_name: "Red Team"
+  short_description: "Adversarially review code changes and fix verified findings"
+  default_prompt: "Use $red-team to adversarially review these changes, prove any failure scenarios, and fix confirmed findings."
