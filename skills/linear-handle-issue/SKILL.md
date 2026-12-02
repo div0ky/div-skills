@@ -47,10 +47,38 @@ Run through these against the live issue before and during work:
   another branch): keep the branch and put `FIXES <ISSUE-ID>` (for example
   `FIXES DEV-1234`) in the PR description footer so Linear links the PR.
 
+## Common handling scenarios
+
+Helpdesk and Evergreen-synced tickets mirror Linear comments and statuses to the
+reporter using comment prefixes:
+
+- **Closing a ticket:** Include a comment prefixed with `reason: ` (for example,
+  `reason: This was fixed in the latest update.`). The reporter sees it in the
+  ticket conversation and under **Why this ticket was closed** once the Linear
+  status moves to a closed state. The status change itself can happen without a
+  reason, so post the `reason:` comment explicitly. Because a `reason:` comment
+  is already visible to the reporter, you only need that one comment when
+  explaining a closure — do not add a separate `public:` comment for the same
+  explanation. Editing a `reason:` comment replaces the close reason, and
+  reopening a closed ticket clears it (post a new `reason:` comment if you close
+  it again).
+- **Replying to the reporter (user-visible update):** Prefix any comment the
+  user should see with `public: ` (for example, `public: We're looking into it.`).
+  The reporter sees it as a regular reply in the ticket conversation. Write both
+  `public:` and `reason:` comments directly for the user in plain language
+  without internal engineering details.
+- **Internal notes (default):** Leave comments unprefixed so they stay internal
+  and hidden from the reporter. Use unprefixed comments for investigation notes,
+  description clarifications, handoffs, and technical verification details.
+- **Prefix format:** Put `reason: ` or `public: ` at the start of the comment.
+  Evergreen strips both prefixes from the displayed text and accepts either
+  casing.
+
 ## Posting to Linear
 
 Check every title and comment for secrets, credentials, customer data, and
 private internal details before writing. Keep comments high-level and plain text
 (images are fine; skip bare URLs and hyperlinks). When finishing or handing off,
-add a brief completion comment with the outcome and verification status. Follow
+add a brief unprefixed completion comment with the outcome and verification
+status, plus a `reason:` comment if you are closing the ticket. Follow
 repository rules if a repo forbids referencing Linear keys in commits or PRs.

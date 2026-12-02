@@ -1,4 +1,4 @@
 interface:
   display_name: "Linear Handle Issue"
-  short_description: "Manage checklist, status, and branch/PR linking for an existing Linear issue"
+  short_description: "Manage checklist, status, comments, and branch/PR linking for an existing Linear issue"
   default_prompt: "Use $linear-handle-issue to align the referenced Linear issue, keep its status updated, and link the branch or PR."
