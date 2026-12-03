@@ -10,21 +10,17 @@ relevant checks. Give council the updated implementation; do not defer known
 fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
-Bring in four delegates for each council round.
+Bring in three delegates for each council round.
 
 - Claude Opus, latest version (`high`)
 - Codex GPT-6.1 Sol (`high`)
-- Gemini 4 Neon (`high`)
-- Muse Wonder Full (`high`)
+- Gemini 4 Neon (`medium`)
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
 the harness's subagent tools.
 
-If Muse is missing, out of quota, rate limited, or fails, skip it without
-asking: run the round with the other two, say why in one line, and write
-`skipped` in its score cells. It does not count against a `council N` target.
-If Claude or Codex is unavailable, report it instead of substituting.
+If a delegate is unavailable, report it instead of substituting.
 
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
@@ -58,7 +54,6 @@ Rounds: 2
 | Claude Opus | 7/10 | 9/10 |
 | GPT Sol | 8/10 | 10/10 |
 | Gemini 4 Neon | 5/10 | 10/10 |
-| Muse Wonder Full | 7/10 | 9/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.
