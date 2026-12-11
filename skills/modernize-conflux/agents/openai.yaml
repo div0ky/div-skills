@@ -1,4 +1,4 @@
 interface:
   display_name: "Modernize Conflux"
-  short_description: "Modernize a feature, page, or component to native Effect and Conflux"
-  default_prompt: "Use $modernize-conflux to modernize [FEATURE, PAGE, OR COMPONENT] so it is fully Effect- and Conflux-native."
+  short_description: "Modernize a feature, page, or workflow to native Effect and Conflux"
+  default_prompt: "Use $modernize-conflux to modernize [FEATURE, PAGE, OR WORKFLOW] so it is fully Effect- and Conflux-native."
