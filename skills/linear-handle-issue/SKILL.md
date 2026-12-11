@@ -58,10 +58,12 @@ a comment with a prefix to show it to the reporter in plain, user-facing
 language:
 
 - `public: ` — regular reply to the reporter.
-- `reason: ` — closure explanation (shown in the conversation and under **Why
-  this ticket was closed** once closed). Already visible to the reporter, so do
+- `reason: ` — why the ticket was closed without doing the work (shown in the
+  conversation and under **Why this ticket was closed**). Always post one when
+  closing as `Canceled`, `Declined`, `Duplicate`, or similar. Never post one for
+  completed work (`Done`, `Released`). Already visible to the reporter, so do
   not also post a `public:` comment.
 
 When finishing or handing off, add a brief unprefixed completion comment with
-the outcome and verification status (plus a `reason:` comment if closing). Follow
-repository rules if a repo forbids referencing Linear keys in commits or PRs.
+the outcome and verification status. Follow repository rules if a repo forbids
+referencing Linear keys in commits or PRs.
