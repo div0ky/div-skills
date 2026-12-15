@@ -13,12 +13,13 @@ and explore new ideas, skip fixes to code being replaced.
 Bring in three delegates for each council round.
 
 - Claude Opus, latest version (`high`)
-- Codex GPT-6.1 Sol (`high`)
+- Codex GPT-6.3 Astra (`gpt-6.3-astra`, `medium`)
 - Gemini 4 Neon (`medium`)
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
-`delegate_task` to start one delegate per model in parallel. Elsewhere, use
-the harness's subagent tools.
+`delegate_task` to start one delegate per model in parallel. For GPT-6.3 Astra,
+set `target.options.serviceTier` to `default` unless the user asks for another
+supported tier. Elsewhere, use the harness's subagent tools.
 
 If a delegate is unavailable, report it instead of substituting.
 
@@ -52,7 +53,7 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
+| GPT Astra | 8/10 | 10/10 |
 | Gemini 4 Neon | 5/10 | 10/10 |
 ```
 

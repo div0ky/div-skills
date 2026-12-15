@@ -5,12 +5,11 @@ description: Use when the user says "sol loop".
 
 # sol-loop
 
-This is a workflow for making your code changes more correct before (or
-sometimes after) filing a pull request. tl;dr - use OpenAI's GPT Sol to review
-your code in a loop.
+Use OpenAI's GPT-6.3 Astra to review code changes before or after filing a
+pull request.
 
-Make the most minimal possible changes to fix real findings from Sol. Be careful
-of scope creep and don't be scared to push back.
+Make the smallest changes that fix verified findings. Stay in scope and
+push back on findings you disagree with.
 
 ## Budget
 
@@ -21,7 +20,7 @@ of scope creep and don't be scared to push back.
   the user asks.
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
-- One reviewer only. Sol must not start subagents or reviewers.
+- One reviewer only. The reviewer must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
 ## 1. Scope
@@ -43,21 +42,22 @@ Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
-## 2. Start Sol
+## 2. Start the reviewer
 
-In T3, call `orchestrator_capabilities`. Pin to GPT-6.1 Sol (`gpt-6.1-sol`)
-unless the user named another version (do not use GPT-6.2 Sol), with
-`reasoningEffort: "medium"` (unless the user asked for another effort). Record
-provider, model, and effort
-only if exposed. Use `delegate_task` every round (`role: "review"`,
+In T3, call `orchestrator_capabilities`. Set `target.model` to
+`gpt-6.3-astra` unless the user names another model. Set
+`target.options.reasoningEffort` to `medium` unless the user asks for another
+effort. For GPT-6.3 Astra, set `target.options.serviceTier` to `default`
+unless the user asks for another supported tier. Record provider, model, and
+effort only if exposed. Use `delegate_task` every round (`role: "review"`,
 `mode: "async"`). Save `taskId`. New `clientRequestId` per round.
 `childThreadId` is storage, not the next target. Do not use
 `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
 
 If T3 tools are not listed, try one direct capability call. Outside T3, use
-a native Sol subagent and keep its ID. In Claude Code, use a custom subagent
-only if it is set up to run Sol. If no route runs Sol, report the blocker. Do
-not substitute a model.
+a native subagent that can run the selected model and keep its ID. In Claude
+Code, use a custom subagent only if it is set up to run that model. If no
+route runs the selected model, report the blocker.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not
@@ -99,14 +99,15 @@ Start one only if budget remains and a blocker or should is open, behavior code
 changed, or approval does not cover the current behavior diff. Use a fresh
 `delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
-diff, and the change since last round. Tell Sol: open ids and changed code only.
+diff, and the change since last round. Ask the reviewer to check only open ids
+and changed code.
 Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
 
 Agreed: APPROVE on the current behavior diff (or a round whose only remaining
 items are nits or out-of-scope suggestions you verified and declined with
-evidence, even if Sol labeled them `should` or returned `CHANGES`), no real
+evidence, even if the reviewer labeled them `should` or returned `CHANGES`), no real
 blocker or should open, no concern of your own. Stuck: a real blocker or should
 stays disputed after two replies, or budget ends with one open. Show both sides
 in 2-3 lines each. The user decides. Budget end is not approval.
@@ -115,10 +116,11 @@ Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR, add above the model
 blurb:
 
-`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved` (or
+`Reviewed with sol-loop: <N> rounds with <model>. Verdict: approved` (or
 `approved — remaining nits declined` if stopped on declined nits).
 
 Add `on <effort>` only if verified.
 
-Report: rounds, model, what Sol changed, diff size before/after, fixed and
-declined findings with reasons, usage if exposed (else say not), pushed or not.
+Report the number of rounds, model, changes made after review, diff size before
+and after, findings fixed or declined with reasons, usage or its availability,
+and whether you pushed.
