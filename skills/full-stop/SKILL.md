@@ -35,8 +35,8 @@ review must cover the final diff; recheck behavior changes and meaningful
 conflict fixes before handoff.
 
 Fetch the target branch and check the live PR's head, base, checks, reviews,
-and mergeability. Confirm it is open, not a draft, and not set to merge
-without the user. If someone else merged it, report that instead.
+and mergeability. Confirm it is open, not a draft or `WIP:`, and not set to
+merge without the user. If someone else merged it, report that instead.
 
 - **Ready to merge:** the merge gate passes. Leave the PR open and unmerged.
 - **Waiting for required approval:** only human approval remains. Confirm
@@ -45,6 +45,19 @@ without the user. If someone else merged it, report that instead.
   needed. Follow full-send's rules for asking the user.
 
 In T3 Code, call `unwatch_pull_request` before the handoff or a question.
+
+## WIP on pushback
+
+If the PR is open and the user pushes back in any way (disagrees, asks for
+changes, or questions the diff), mark it WIP immediately before investigating or
+editing:
+
+1. Convert to draft (`gh pr ready --undo`) and prefix the title with `WIP:`.
+2. Confirm auto-merge is off and not in a merge queue. (If already merged or
+   closed, stop and report immediately.)
+3. Keep draft + `WIP:` while iterating or if handing back unresolved. Once
+   resolved and pushed, remove `WIP:` and mark ready (`gh pr ready`) so CI and
+   bots run before stopping at the gate.
 
 ## Final report
 
@@ -59,7 +72,7 @@ this report.
 
 - **Verdict:** <Ready to merge | Waiting for required approval | Blocked | Merged externally>
 - **PR:** [<title>](<url>)
-- **PR state:** <open, unmerged, auto-merge off | note any auto-merge/queue change or external merge>
+- **PR state:** <open, unmerged, auto-merge off, draft/WIP status | note any auto-merge/queue change or external merge>
 - **Final head:** `<sha>` (<up to date with `<base>`, mergeable | behind/conflicted state>)
 - **Change:** <1–2 sentence summary of what changed>
 
