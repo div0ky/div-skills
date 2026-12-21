@@ -41,8 +41,8 @@ Both modes must be standalone and evidence-bounded. Do not claim production avai
 Map the copy to the notice:
 
 - `title`: `Domain: topic` (≤120 chars, no trailing period); use the eli5 heading as-is for end-user notices.
-- `body_markdown`: for end-user notices, use the **End-user version** bullets without its heading. Append the ELI5 changelog sentence only if it adds information rather than repeating a bullet. For technical notices, use concise technical bullets. ≤10,000 chars; only `http(s)` links.
-- `change_type`: one of `ADDED`, `CHANGED`, `FIXED`, `DEPRECATED`, `REMOVED` — pick from the before/after delta.
+- `bodyMarkdown`: for end-user notices, use the **End-user version** bullets without its heading. Append the ELI5 changelog sentence only if it adds information rather than repeating a bullet. For technical notices, use concise technical bullets. ≤10,000 chars; only `http(s)` links.
+- `changeType`: one of `ADDED`, `CHANGED`, `FIXED`, `DEPRECATED`, `REMOVED` — pick from the before/after delta.
 
 ## 3. Pick the audience, then draft
 
@@ -62,7 +62,7 @@ Targeted drafts automatically include the Developer and Helpdesk groups, so don'
 
 Automatic inclusion of Developer and Helpdesk does not change an end-user notice's writing mode: its copy must still be entirely for end users.
 
-Show the final title, type, audience (permission or group names, not just ids), and body, then call `create_draft_change_notice` on the `ragnarok-change-notices` MCP server (load it with ToolSearch, e.g. `create_draft_change_notice`). Pass `audience_scope: TARGETED` with `target_permission_ids` or `target_group_ids`. With no fitting permission or group, pass `TARGETED` with no target arrays (default groups only). Pass `audience_scope: EVERYONE` (no target arrays) only after the user confirmed it for this notice. On a validation error, fix the field the message names and retry once.
+Show the final title, type, audience (permission or group names, not just ids), and body, then call `create_draft_change_notice` on the Evergreen Armory MCP. Load its tool schema with ToolSearch first if it is deferred. Call `publish_change_notice` and the other change-notice tools the same way. Pass `audienceScope: TARGETED` with `targetPermissionIds` or `targetGroupIds`. With no fitting permission or group, pass `TARGETED` with no target arrays (default groups only). Pass `audienceScope: EVERYONE` (no target arrays) only after the user confirmed it for this notice. On a validation error, fix the field the message names and retry once.
 
 ## 4. Report
 
@@ -72,4 +72,4 @@ When the user asks to publish it, call `publish_change_notice`. Once it succeeds
 
 ## If the MCP is unavailable
 
-The server is `ragnarok-change-notices` in the repo's `.mcp.json` and needs `RAGNAROK_MCP_TOKEN` set (a user with `permission.dev.update`). If its tools don't load, say so, and give the user the title, type, and body ready to paste instead.
+Change notices live in the Evergreen Armory MCP (Conflux's `/mcp/armory`, the "Evergreen Armory" claude.ai connector, with its tools exposed directly). Ragnarok's old `/mcp/armory` and `/mcp/change-notices` servers were removed. If Armory's tools don't load, say so, and give the user the title, type, and body ready to paste instead.
