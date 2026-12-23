@@ -38,22 +38,31 @@ approval prompt if one appears.
 
 ## Steps
 
-Follow steps 1–9 in order. Read each referenced skill (`sol-loop`, `file-pr`,
-`babysit-pr`, and `council` or `be-meticulous` if requested) before running its
-step. Do not skip required steps, and do not edit reviewed files while a
-`sol-loop` or `council` round is running.
+Follow steps 1–9 in order. Read each referenced skill (`lazy`, `sol-loop`,
+`file-pr`, `babysit-pr`, `modernize-conflux` when the work involves Conflux,
+and `council` or `be-meticulous` if requested) before running its step. Do not
+skip required steps, and do not edit reviewed files while a `sol-loop` or
+`council` round is running.
 
-1. **Finish the change.** Complete the goal from the user's request with the
-   smallest change that works. Fix the case that happened, not every case
-   that could. If you are on the default branch, create a branch first.
+1. **Finish the change.** Always load and use the `lazy` skill
+   ([lazy](../lazy/SKILL.md)). If the work involves Conflux, automatically tag
+   and adhere to `modernize-conflux`
+   ([modernize-conflux](../modernize-conflux/SKILL.md)) as well. See
+   "Implementation skills". Complete the goal from the user's request with the
+   smallest change that works. Fix the case that happened, not every case that
+   could. If you are on the default branch, create a branch first.
 2. **Prove it.** Get proof for every change you made. See "Proof".
 3. **Get feedback.** Use the `sol-loop` skill to verify changes (required; skip
-   only if the user explicitly asks to skip `sol-loop`).
+   only if the user explicitly asks to skip `sol-loop`). When the work involves
+   Conflux, tag the review brief so the reviewer checks against
+   `modernize-conflux` and `apps/conflux/AGENTS.md`.
 4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
    branch first. Include a brief Verification note showing how you proved the
    change (`Tests kept: none` is fine when no permanent test cleared the bar).
 5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix before you push it.
+   failures using the same implementation skills (`lazy`, and
+   `modernize-conflux` when applicable). Get proof for each fix before you push
+   it.
 6. **Get council approval (opt-in).** Only if the user asked for `council`
    (e.g. `full-send with council`) or said `be meticulous`. See "Council
    approval". When requested, do not merge or deploy without it.
@@ -66,6 +75,41 @@ bots are pending, the work stops, because nobody will prompt you again. Wait
 with the watcher from `babysit-pr`, so something wakes you when the PR changes.
 In T3 Code that is `watch_pull_request`. If you stop before the merge, call
 `unwatch_pull_request` first.
+
+## Implementation skills
+
+Always load and use [lazy](../lazy/SKILL.md) for step 1 and any later review or
+CI fixes: follow its reuse-first ladder, root-cause bug-fix rule, and `full`
+intensity unless the user asks for another intensity. Do not let `lazy` weaken
+validation, error handling, security, permissions, data scope, or anything the
+user explicitly asked for.
+
+Automatically check whether the task involves Conflux — at the start and if
+investigation brings Conflux code into scope — including changes in
+`apps/conflux`, Conflux RPCs, contracts, permissions, branch scope, or
+Evergreen, Cypress, or MCP consumers touching Conflux. When it does,
+automatically tag the work as Conflux, load
+[modernize-conflux](../modernize-conflux/SKILL.md), read
+`apps/conflux/AGENTS.md`, and adhere to `modernize-conflux` for everything in
+scope:
+
+- Respect BFF layer boundaries, client-safe import rules, and journal rules.
+- Enforce registered permissions (`conflux/permissions`, avoiding
+  `legacyFallback` and `impliedBy` traps) and server-side `BranchScope` in SQL.
+- Keep touched code Effect- and Conflux-native rather than adding shims.
+- Compose with `lazy`: keep the diff minimal within the user's requested scope
+  (do not expand a targeted fix into an unrequested migration, and do not stop
+  to ask for a modernization target when the user already stated the task),
+  while never using `lazy` to bypass `modernize-conflux` invariants or add
+  shims.
+- Tag review briefs (`sol-loop`, `council`, `be-meticulous`) so delegates check
+  the diff against `modernize-conflux` and `apps/conflux/AGENTS.md`.
+
+`full-send`'s (or `full-stop`'s) Final report format still governs your final
+message instead of `lazy`'s three-line output or `modernize-conflux`'s prose
+report format. Record skipped speculative work, deliberate shortcuts, or
+Conflux rollout, permission, UX, and non-native exception notes under `Change`,
+`Decisions made`, or `Remaining risks` as appropriate.
 
 ## Proof
 
@@ -83,6 +127,9 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Attach screenshots to the
   PR when they help and you have a way to upload them.
+- When the work involves Conflux, also run `modernize-conflux`'s verification
+  checks (`pnpm conflux:lint`, relevant typechecks and tests, and its diff
+  audit).
 
 When you cannot find a way to prove a change, you do not have full confidence.
 Ask the user.
@@ -93,8 +140,10 @@ Run this step only when the user asks for `council` (e.g. `full-send with
 council`) or says `be meticulous`.
 
 Use the `council` skill to review the PR's final diff. Give each delegate the PR
-link, head commit, goal, and your proof. Ask each for a score out of 10 and a
-final line of `APPROVE` or `CHANGES`.
+link, head commit, goal, and your proof. When the work involves Conflux, tag the
+brief so each delegate checks adherence to `modernize-conflux` and
+`apps/conflux/AGENTS.md`. Ask each for a score out of 10 and a final line of
+`APPROVE` or `CHANGES`.
 
 Approval means every delegate returned `APPROVE` on the current head commit, or
 `council`'s solo-nit override applies (2 of 3 returned `APPROVE` and the third's
@@ -188,6 +237,7 @@ apply, write `none`, `not requested`, or `none needed (<reason>)` explicitly.
 - **Admin merge:** <no | yes — reason>
 - **Redeploy:** <services redeployed and verified live | none needed (<reason>)>
 - **Change:** <1–2 sentence summary of what changed>
+- **Implementation skills:** <`lazy` | `lazy`, `modernize-conflux` (Conflux work)>
 
 ### Proof
 - <exact check, reproduction, test suite, or browser/UI observation and result>
