@@ -9,13 +9,17 @@ Do the same work as `full-send`, but stop with the PR ready for the user to merg
 Never merge it.
 
 Read [full-send](../full-send/SKILL.md) and follow steps 1–6 in order (its
-workflow, proof rules, `sol-loop`, `file-pr`, `babysit-pr`, and opt-in
-`council` / `be-meticulous` steps). An explicit "full stop" request authorizes
-that work without a separate "full send" request. That includes full-send's
-testing permission. A "full stop" request is the permission for the test
-methods Proof needs, even when a project file says to ask first, for
-example before computer use. Use those methods directly. Its merge and
-redeploy permissions do not apply. The overrides below take precedence.
+workflow, implementation skills, proof rules, `sol-loop`, `file-pr`,
+`babysit-pr`, and opt-in `council` / `be-meticulous` steps). Always load and
+use [lazy](../lazy/SKILL.md), and if the work involves Conflux, automatically
+tag and adhere to [modernize-conflux](../modernize-conflux/SKILL.md) as well
+(following full-send's "Implementation skills" rules). An explicit "full stop"
+request authorizes that work without a separate "full send" request. That
+includes full-send's testing permission. A "full stop" request is the
+permission for the test methods Proof needs, even when a project file says to
+ask first, for example before computer use. Use those methods directly. Its
+merge and redeploy permissions do not apply. The overrides below take
+precedence.
 
 ## No merging
 
@@ -75,6 +79,7 @@ this report.
 - **PR state:** <open, unmerged, auto-merge off, draft/WIP status | note any auto-merge/queue change or external merge>
 - **Final head:** `<sha>` (<up to date with `<base>`, mergeable | behind/conflicted state>)
 - **Change:** <1–2 sentence summary of what changed>
+- **Implementation skills:** <`lazy` | `lazy`, `modernize-conflux` (Conflux work)>
 
 ### Proof
 - <exact check, reproduction, test suite, or browser/UI observation and result>
