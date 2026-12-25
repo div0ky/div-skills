@@ -1,7 +1,6 @@
 ---
 name: orchestrate
-disable-model-invocation: true
-description: Use only when the user explicitly mentions that you should 'orchestrate' the task.
+description: Trigger this if the user says 'orchestrate'.
 ---
 
 # Orchestrate
