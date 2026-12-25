@@ -1,6 +1,6 @@
 ---
 name: remove-feature-flag
-description: Remove a specified feature flag from a codebase after the feature is generally available. Use when the user asks to retire, delete, clean up, inline, or remove a named feature flag or feature gate, including config flags, experiment toggles, rollout gates, permission gates, environment variables, database-backed flags, and UI/backend checks. The feature stays: this keeps the generally available behavior and deletes only the flag, its disabled/legacy path, and its plumbing. Not for deleting a feature itself (use sunset-feature). Requires the user to specify the exact feature flag or an unambiguous flag identifier before work begins.
+description: "Remove a specified feature flag from a codebase after the feature is generally available. Use when the user asks to retire, delete, clean up, inline, or remove a named feature flag or feature gate, including config flags, experiment toggles, rollout gates, permission gates, environment variables, database-backed flags, and UI/backend checks. The feature stays: this keeps the generally available behavior and deletes only the flag, its disabled/legacy path, and its plumbing. Not for deleting a feature itself (use sunset-feature). Requires the user to specify the exact feature flag or an unambiguous flag identifier before work begins."
 ---
 
 # Remove Feature Flag
