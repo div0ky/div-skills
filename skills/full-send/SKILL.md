@@ -68,7 +68,8 @@ skip required steps, and do not edit reviewed files while a `sol-loop` or
    approval". When requested, do not merge or deploy without it.
 7. **Merge** when the merge gate passes.
 8. **Redeploy** as needed to get the changes live.
-9. **Report** using the exact format in "Final report".
+9. **Report** using the exact format in "Final report", written with the
+   `speak-plainly` skill.
 
 Stay active from step 1 through step 9. If you end your turn while checks or
 bots are pending, the work stops, because nobody will prompt you again. Wait
@@ -201,8 +202,9 @@ that you used `--admin` in the report.
 ## Asking the user
 
 A question in a normal message goes unseen, so stop watching the PR and use the
-harness's question tool when you need input. Include the PR link, what blocks
-you, and the options with your recommendation first.
+harness's question tool when you need input. Load and use
+[speak-plainly](../speak-plainly/SKILL.md) to write it. Include the PR link,
+what blocks you, and the options with your recommendation first.
 
 Ask only when you cannot continue alone:
 
@@ -224,6 +226,9 @@ the Final report below.
 
 ## Final report
 
+Load and use [speak-plainly](../speak-plainly/SKILL.md) before writing it. The
+reader has not followed the work.
+
 Use this exact structure for your final message. Do not replace it with
 unstructured prose, rename headings, or omit fields. When a field does not
 apply, write `none`, `not requested`, or `none needed (<reason>)` explicitly.
@@ -232,11 +237,11 @@ apply, write `none`, `not requested`, or `none needed (<reason>)` explicitly.
 ## Full Send Report
 
 - **Status:** <Merged and live | Merged (no redeploy needed) | Blocked>
+- **Change:** <1–2 sentence summary of what changed>
 - **PR:** [<title>](<url>)
 - **Merge commit:** `<sha>` (<merge method>) — or `unmerged` if blocked
 - **Admin merge:** <no | yes — reason>
 - **Redeploy:** <services redeployed and verified live | none needed (<reason>)>
-- **Change:** <1–2 sentence summary of what changed>
 - **Implementation skills:** <`lazy` | `lazy`, `modernize-conflux` (Conflux work)>
 
 ### Proof

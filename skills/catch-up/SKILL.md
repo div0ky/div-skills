@@ -60,8 +60,9 @@ work is still needed or when dropping is a borderline call.
      `--force-with-lease` against the pre-rebase head SHA.
    - With no PR yet, rebase a clean local branch onto latest base and leave
      dirty edits untouched.
-2. **ELI5:** Leave the thread unsettled and summarize in plain English so the
-   user can scan it in 15 seconds (no commit logs or diff play-by-play):
+2. **ELI5:** Leave the thread unsettled and summarize with
+   [speak-plainly](../speak-plainly/SKILL.md) so the user can scan it in
+   15 seconds (no commit logs or diff play-by-play):
    - **What this is:** one sentence on the problem and why it still matters.
    - **Where it's at:** PR/issue link, what's built, rebase/rework status, and
      live CI/review state.

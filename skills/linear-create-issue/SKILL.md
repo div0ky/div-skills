@@ -35,6 +35,8 @@ with live Linear metadata (never guess team, assignee, status, or label):
 | L | 5 | A multi-part feature or release bundling several changes. |
 | XL | 8 | A large initiative: new app, migration, or multi-system build. |
 
+- **Wording:** Use [speak-plainly](../speak-plainly/SKILL.md) for the title,
+  body, and comments.
 - **Title and body:** Write a concise outcome-based title and a high-level body
   covering the problem, implemented outcome, and verification status.
 - **Completion comment:** Add one high-level comment summarizing the completed

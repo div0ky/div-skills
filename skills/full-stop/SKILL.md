@@ -65,6 +65,9 @@ editing:
 
 ## Final report
 
+Load and use [speak-plainly](../speak-plainly/SKILL.md) before writing it. The
+reader has not followed the work.
+
 Use this exact structure for your final message. Do not replace it with
 unstructured prose, rename headings, or omit fields. When a field does not
 apply, write `none` or `not requested` explicitly. If stopping with a question
@@ -75,10 +78,10 @@ this report.
 ## Full Stop Report
 
 - **Verdict:** <Ready to merge | Waiting for required approval | Blocked | Merged externally>
+- **Change:** <1–2 sentence summary of what changed>
 - **PR:** [<title>](<url>)
 - **PR state:** <open, unmerged, auto-merge off, draft/WIP status | note any auto-merge/queue change or external merge>
 - **Final head:** `<sha>` (<up to date with `<base>`, mergeable | behind/conflicted state>)
-- **Change:** <1–2 sentence summary of what changed>
 - **Implementation skills:** <`lazy` | `lazy`, `modernize-conflux` (Conflux work)>
 
 ### Proof
