@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speak Plainly"
+  short_description: "Write in ISO 24495-1:2023 plain language"
+  default_prompt: "Use $speak-plainly to write this so its reader can find, understand, and use what they need."

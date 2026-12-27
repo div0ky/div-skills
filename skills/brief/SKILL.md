@@ -55,6 +55,8 @@ something you could check now.
 
 ## Write it
 
+Load and use [speak-plainly](../speak-plainly/SKILL.md).
+
 Assume they know engineering but know nothing about this item. Technical terms
 are fine. Ticket numbers, project-specific names, and references to anything
 they haven't read explain nothing: say what the thing is or did. Start with
