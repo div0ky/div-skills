@@ -64,6 +64,24 @@ language:
   completed work (`Done`, `Released`). Already visible to the reporter, so do
   not also post a `public:` comment.
 
+Reporters read both `public:` replies and `reason:` explanations in Evergreen.
+They don't know what Linear is and can't access it. Write each message in
+plain language so it makes sense on its own.
+
+Before posting a `public:` or `reason:` comment, check the entire message and
+remove all references to Linear, links, issue mentions, and bare issue IDs.
+Linear can turn even a team key and number like `HELP-123` into a link.
+Evergreen may show raw Markdown or a link the reporter can't open. Put any
+tracking references only in unprefixed internal notes.
+
+For duplicates, keep the duplicate relationship in Linear. In the `reason:`
+message, name the problem you're already tracking, explain why you're closing
+this ticket, and say whether the reporter needs to do anything. Don't promise
+updates the reporter won't receive.
+
+> reason: We're already tracking the problem with missing appointment reminders,
+> so we're closing this extra ticket. You don't need to do anything.
+
 When finishing or handing off, add a brief unprefixed completion comment with
 the outcome and verification status. Follow repository rules if a repo forbids
 referencing Linear keys in commits or PRs.
