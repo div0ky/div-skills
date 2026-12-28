@@ -14,9 +14,9 @@ Run three delegates in parallel for each council round (keep their work
 read-only for review or feedback):
 
 - Claude Opus, latest version (`high`)
-- Codex GPT-6.3 Astra (`gpt-6.3-astra`, `medium`; set `serviceTier: "default"`
+- Codex GPT-6.3 Astra (`gpt-6.3-astra`, `high`; set `serviceTier: "default"`
   unless the user asks for another supported tier)
-- Gemini 4 Neon (`medium`)
+- Gemini 4 Neon (`high`)
 
 Give each delegate the request and relevant context. Collect their responses
 and summarize the useful findings, disagreements, and recommended next steps.
